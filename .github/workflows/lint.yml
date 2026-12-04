@@ -1,6 +1,9 @@
 name: lint
 
 on:
+  push:
+    branches:
+      - tmp-ci-run
   workflow_call:
     inputs: {}
   pull_request:

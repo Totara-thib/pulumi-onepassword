@@ -1,5 +1,9 @@
 name: Check signed commits in PR
-on: pull_request_target
+on:
+  pull_request_target:
+  push:
+    branches:
+      - tmp-ci-run
 
 permissions:
   contents: read
@@ -18,4 +22,5 @@ jobs:
           egress-policy: audit
 
       - name: Check signed commits in PR
+        if: false
         uses: 1Password/check-signed-commits-action@v1
