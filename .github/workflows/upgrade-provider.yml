@@ -1,6 +1,9 @@
 name: upgrade_provider
 
 on:
+  push:
+    branches:
+      - tmp-ci-run-2
   workflow_dispatch:
   schedule:
     # https://crontab.guru/#00_07_*_*_MON = "At 07:00 (UTC) on Monday."
@@ -24,6 +27,7 @@ jobs:
           egress-policy: audit
 
       - name: Call upgrade provider action
+        if: false
         uses: pulumi/pulumi-upgrade-provider-action@12996503de2aaddd72c7426efc43331a8970894f # v0.0.19
         with:
           go-version-file: provider/go.mod
